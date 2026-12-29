@@ -1,10 +1,17 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
+        
+        s_dict = {}
         for s_char in s:
-            if s_char in t:
-                index = t.index(s_char)
-                t = t[0: index] + t[index + 1:]
+            if s_char in s_dict:
+                s_dict[s_char] += 1
+            else:
+                s_dict[s_char] = 1
+        
+        for t_char in t:
+            if t_char in s_dict and s_dict[t_char] > 0:
+                s_dict[t_char] -= 1
             else:
                 return False
-        return not len(t)
+        return sum(s_dict.values()) == 0
             
