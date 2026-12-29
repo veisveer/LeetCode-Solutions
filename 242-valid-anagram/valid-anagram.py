@@ -1,6 +1,8 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        
+        if len(s) != len(t):
+            return False
+            
         s_dict = {}
         for s_char in s:
             if s_char in s_dict:
@@ -13,5 +15,5 @@ class Solution:
                 s_dict[t_char] -= 1
             else:
                 return False
-        return sum(s_dict.values()) == 0
+        return True
             
